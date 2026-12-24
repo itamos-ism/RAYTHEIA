@@ -16,3 +16,18 @@ mpirun -np 1 ./cd
 ```
 
 The default `HAMMER=1` build writes the central-cell column densities to `sims/cdMaps.dat`. To compute effective visual extinction across the full grid, run `make clean` and rebuild with `make HAMMER=0`. This mode writes `Aveff.dat` in the run directory. For an MPI run, set the three process counts in `params.dat` and pass their product to `mpirun -np`.
+
+## Citation
+
+If you use RAYTHEIA in published research, please cite both the software and the algorithm paper.
+
+- Software — [RAYTHEIA, Astrophysics Source Code Library, `ascl:2609.001`](https://ascl.net/2609.001).
+- Algorithm paper — Zhu et al. (2026), *Monthly Notices of the Royal Astronomical Society*, 549(2), stag906. [DOI](https://doi.org/10.1093/mnras/stag906).
+
+Machine-readable citation metadata are available in [CITATION.cff](CITATION.cff).
+
+## License
+
+RAYTHEIA's own code and the synthetic fractal-cloud dataset `ics/fractal_D24_128.dat` are licensed under the GNU General Public License, version 3 or any later version (`GPL-3.0-or-later`). See [LICENSE](LICENSE) for the full GPLv3 text.
+
+The repository includes Fortran code from [HEALPix 2.12a](https://sourceforge.net/projects/healpix/files/Healpix_2.12a/) in `src/bit_manipulation.f90`, `src/healpix_types.f90`, and `src/m_Healpix.f90`. The HEALPix code is available under the GNU General Public License, version 2 or any later version (`GPL-2.0-or-later`). Those files retain the upstream copyright and license notices.

@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use RAYTHEIA in published research, please cite both the software and the algorithm paper listed below."
+title: "RAYTHEIA: Effective visual extinction from Cartesian density grids"
+type: software
+authors:
+  - family-names: Zhu
+    given-names: Zhengping
+  - family-names: Bisbas
+    given-names: "Thomas G."
+  - family-names: Tang
+    given-names: Xuefei
+  - family-names: Gaches
+    given-names: "Brandt A. L."
+  - family-names: Zhang
+    given-names: Tianwei
+  - family-names: Chen
+    given-names: Huaxi
+identifiers:
+  - type: other
+    value: "ascl:2609.001"
+    description: "Astrophysics Source Code Library identifier"
+url: "https://ascl.net/2609.001"
+repository-code: "https://github.com/itamos-ism/RAYTHEIA"
+license: GPL-3.0-or-later
+references:
+  - type: article
+    title: "RAYTHEIA: A high-performance ray-tracing algorithm for three-dimensional direction-dependent equations in astronomical simulations"
+    authors:
+      - family-names: Zhu
+        given-names: Zhengping
+      - family-names: Bisbas
+        given-names: "Thomas G."
+      - family-names: Tang
+        given-names: Xuefei
+      - family-names: Gaches
+        given-names: "Brandt A. L."
+      - family-names: Zhang
+        given-names: Tianwei
+      - family-names: Chen
+        given-names: Huaxi
+    journal: "Monthly Notices of the Royal Astronomical Society"
+    year: 2026
+    volume: 549
+    issue: 2
+    doi: "10.1093/mnras/stag906"
