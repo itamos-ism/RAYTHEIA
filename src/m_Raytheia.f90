@@ -288,6 +288,9 @@ contains
         integer(i8b) :: m_code
         type(box) :: query_box
         integer :: global_ix, global_iy, global_iz
+
+        ! A rectangular MPI subdomain occupies only part of the root cube.
+        if (gx > nxnp .or. gy > nynp .or. gz > nznp) return
         
         ! 1. 构造当前 Block 的物理包围盒 (Global Physical Coordinates)
         ! IID, JID, KID 是 MPI 全局偏移量 
@@ -307,28 +310,18 @@ contains
         query_box%max(2) = real(global_iy + max_dim, RK) * dy
         query_box%max(3) = real(global_iz + max_dim, RK) * dz
         
-        ! 2. 调用现有的 box_avg_density 获取统计信息
-        ! 注意：传入 IID, JID, KID 以便函数内部能映射回局部索引
-        call box_avg_density(query_box, IID, JID, KID, &
-                             amr_var, local_avg, local_min, local_max)
-        
-        ! 3. 决策：是否合并为叶子？
+        ! Only merge blocks fully inside this rank's physical subdomain.
         is_leaf = .false.
-        
-        if (max_dim == 1) then
-            is_leaf = .true.
-        else 
-            ! 判据 A: 真空合并，不能用avg要用max，因为平均值会被真空稀释
-            if (local_max < REFINE_CRITERIA) then
+        if (gx + max_dim - 1 <= nxnp .and. gy + max_dim - 1 <= nynp .and. gz + max_dim - 1 <= nznp) then
+            call box_avg_density(query_box, IID, JID, KID, &
+                                 amr_var, local_avg, local_min, local_max)
+            if (max_dim == 1 .or. local_max < REFINE_CRITERIA) then
                 is_leaf = .true.
-            ! 判据 B: 均匀性合并 (如果 Max/Min 差异不大)
             else
-                if ((local_max - local_min) / local_max < UNIFORM_CRITERIA) then
-                    is_leaf = .true.
-                endif
+                is_leaf = (local_max - local_min) / local_max < UNIFORM_CRITERIA
             endif
         endif
-        
+
         ! 4. 存储或分裂
         if (is_leaf) then
             n_linear_leaves = n_linear_leaves + 1

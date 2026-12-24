@@ -25,7 +25,7 @@ except FileNotFoundError:
 # [新增步骤] 处理 Fortran 的 T/F 布尔值
 # Fortran 输出的 L1 格式是 T 或 F，Pandas 读进来可能是字符串，需要转换
 # 如果读进来已经是 bool 则会自动忽略这一步，如果是字符串则转为 bool
-if df['Is_Padding'].dtype == 'object':
+if not pd.api.types.is_bool_dtype(df['Is_Padding']):
     df['Is_Padding'] = df['Is_Padding'].astype(str).str.strip() == 'T'
 
 # 2. 准备绘图
@@ -48,7 +48,7 @@ if LOG_SCALE:
 else:
     norm = mcolors.Normalize(vmin=vmin, vmax=vmax)
 
-cmap = cm.get_cmap(COLORMAP)
+cmap = plt.get_cmap(COLORMAP)
 
 # 4. 绘制矩形
 count = 0

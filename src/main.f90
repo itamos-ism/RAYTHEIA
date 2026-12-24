@@ -25,6 +25,14 @@ program main
   call initialization
 
   ! Calculate columndensity
+  nthreads = 1
+#if defined(OPENMP) && !defined(HAMMER)
+!$omp parallel
+!$omp single
+  nthreads = omp_get_num_threads()
+!$omp end single
+!$omp end parallel
+#endif
   time(1)=MPI_WTIME()
 
 #ifdef HAMMER
